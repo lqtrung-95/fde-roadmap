@@ -534,7 +534,7 @@ c:`{ "legal_representative": {
 {id:'x6b',w:6,p:20,n:'Tính tiền trước khi khách hỏi',t:`Mỗi hồ sơ dùng 3.000 token vào và 500 token ra. Giả sử giá 3 USD mỗi triệu token vào, 15 USD mỗi triệu token ra. 1.000 hồ sơ tốn bao nhiêu? Nếu 2.000 token đầu vào được cache và chỉ tính 10% giá thì còn bao nhiêu?`,
 h:'Tính cho 1.000 hồ sơ: tổng 3 triệu token vào và 0,5 triệu token ra.',
 k:'Không cache: 3 × 3 + 0,5 × 15 = 9 + 7,5 = 16,5 USD. Có cache: 1 triệu token thường = 3 USD, 2 triệu token cache = 0,6 USD, đầu ra 7,5 USD, tổng 11,1 USD. Đây là giá giả định và bỏ qua phí ghi cache. Bài học: lúc này đầu ra mới là phần đắt nhất.'},
-{id:'x7a',w:7,p:30,n:'Dạy lại cho một người không làm IT',t:`Chọn ba khái niệm khó nhất từ tuần 1 đến 6. Giải thích từng cái cho người nhà trong 60 giây, không dùng từ kỹ thuật. Ghi lại câu họ hỏi.`,
+{id:'x7a',w:7,p:30,n:'Dạy lại cho một người không làm IT',t:`Chọn ba khái niệm khó nhất từ chặng 1 đến 6. Giải thích từng cái cho người nhà trong 60 giây, không dùng từ kỹ thuật. Ghi lại câu họ hỏi.`,
 h:'Bắt đầu bằng một thứ có trong bếp, trường học hoặc trò chơi.',
 k:'Chỗ bạn ấp úng là chỗ chưa hiểu. Quay lại thẻ khái niệm đó, bấm “Chưa vững” để nó vào lịch ôn ngày mai. Kỹ năng này cũng chính là việc FDE làm với khách.'},
 {id:'x8a',w:8,p:25,n:'Tính recall@k',t:`Đoạn đúng là {2, 5, 9}. Hệ thống trả [5, 1, 2, 7, 8, 9]. Tính recall@3 và recall@6. Sau đó viết hàm.`,

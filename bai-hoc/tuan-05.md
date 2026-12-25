@@ -1,4 +1,4 @@
-# Tuần 5
+# Chặng 5
 
 ## 0 | Docker từ đầu
 Image là hộp cơm đã đóng. Container là hộp cơm đang được mở ra ăn. Một image mở được nhiều container.

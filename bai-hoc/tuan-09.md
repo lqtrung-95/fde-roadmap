@@ -1,4 +1,4 @@
-# Tuần 9
+# Chặng 9
 
 ## 0 | Eval: chấm điểm AI cho công bằng
 Test thường hỏi "đúng hay sai". AI trả lời mỗi lần mỗi khác, nên ta hỏi "đúng bao nhiêu phần, và sai kiểu gì".

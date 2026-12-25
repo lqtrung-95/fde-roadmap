@@ -1,4 +1,4 @@
-# Tuần 6
+# Chặng 6
 
 ## 0 | Gọi LLM qua API
 Mỗi lần gọi là một lá thư gửi cho người không có trí nhớ. Mọi thứ cần biết phải nằm trong thư.
@@ -183,7 +183,7 @@ def test_cut_off_answer_is_not_used():
     with pytest.raises(ExtractFailed):
         extract(fake(None, "max_tokens"), PAGES)
 ```
-Bản giả này kiểm code của bạn, không kiểm mô hình. Việc đo mô hình là eval ở tuần 9.
+Bản giả này kiểm code của bạn, không kiểm mô hình. Việc đo mô hình là eval ở chặng 9.
 
 ### Trang là ảnh quét
 Gửi thẳng PDF cho mô hình đọc:
@@ -211,6 +211,6 @@ Khi đó không có chữ gốc để so câu trích, nên hồ sơ loại này 
 | Kết quả | Quyết định |
 |---|---|
 | Đạt cả 4 | nghỉ Tết trọn vẹn |
-| Trượt mục 1 | mỗi ngày một bài 30 phút trong tuần đệm |
+| Trượt mục 1 | mỗi ngày một bài 30 phút trong chặng đệm |
 | Trượt mục 2 hoặc 3 | làm lại đúng bài đó, bỏ Terraform |
 | Trượt mục 4 | hẹn thêm một buổi, việc này ưu tiên hơn code |

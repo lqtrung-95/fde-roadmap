@@ -1,4 +1,4 @@
-# Tuần 4
+# Chặng 4
 
 ## 0 | Pipeline nhập dữ liệu không sợ đứt
 Chuyển nhà mà xe hỏng giữa đường. Chuyến sau bạn chỉ chở thùng còn thiếu, và không mang hai lần cùng một thùng.
@@ -185,7 +185,7 @@ def test_resume_after_crash(conn):
 from pypdf import PdfReader
 pages = [p.extract_text() or "" for p in PdfReader("a.pdf").pages]
 ```
-Trang nào ra chuỗi rỗng thường là ảnh quét. Ghi lại để tuần 6 cho mô hình đọc ảnh, đừng coi là trang trắng.
+Trang nào ra chuỗi rỗng thường là ảnh quét. Ghi lại để chặng 6 cho mô hình đọc ảnh, đừng coi là trang trắng.
 
 **Tự thử:** cho server giả trả 429 kèm `Retry-After: 7`. Viết test chứng minh code chờ đúng 7 giây.
 

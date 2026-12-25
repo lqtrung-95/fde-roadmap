@@ -1,4 +1,4 @@
-# Tuần 10
+# Chặng 10
 
 ## 0 | Tự viết agent, không framework
 Bạn nhỏ thông minh ngồi trong phòng kín, đưa giấy qua khe cửa xin đồ. Bạn đứng ngoài lấy đồ, và bạn có quyền từ chối.
@@ -75,7 +75,7 @@ def run_agent(client, system: str, question: str, tools: list[Tool], max_steps: 
 **Ba chi tiết dễ sai:**
 - Gửi lại **nguyên** `res.content`, không chỉ phần chữ. Mô hình cần thấy lời xin tool của chính nó.
 - Một lượt có thể xin nhiều tool. Trả đủ kết quả cho tất cả trong **một** tin nhắn.
-- `Result.calls` là nhật ký do code ghi. Tuần này ta dùng nó để ra quyết định, không dùng lời kể của mô hình.
+- `Result.calls` là nhật ký do code ghi. Chặng này ta dùng nó để ra quyết định, không dùng lời kể của mô hình.
 
 ```python file=tests/test_agent.py
 from types import SimpleNamespace as NS

@@ -1,4 +1,4 @@
-# Tuần 14
+# Chặng 14
 
 ## 0 | Nhận dữ liệu của khách cho đàng hoàng
 Mượn sổ của người khác: chỉ mở trang được phép, không chép ra ngoài, trả đúng hẹn.
@@ -16,7 +16,7 @@ Mượn sổ của người khác: chỉ mở trang được phép, không chép
 4. Chia ngay: 40 ca để chấm, trong đó 10 ca cất đi không đụng tới.
 5. Đặt lịch nhắc ngày xoá.
 
-Che bằng `mask` của tuần 12 chỉ bắt được phần có mẫu cố định. Mở từng file xem lại bằng mắt. Với PDF, tô đen lên trên không xoá chữ bên dưới, phải xuất ra ảnh mới.
+Che bằng `mask` của chặng 12 chỉ bắt được phần có mẫu cố định. Mở từng file xem lại bằng mắt. Với PDF, tô đen lên trên không xoá chữ bên dưới, phải xuất ra ảnh mới.
 
 ### Khi khách gửi nhầm thứ nhạy cảm
 > "Em thấy file số 12 có thông tin tài khoản ngân hàng. Em đã xoá bản của em. Chị gửi lại bản đã che giúp em nhé."
@@ -76,7 +76,7 @@ Câu thứ hai là chuông báo động lớn nhất. Họ sắp bỏ dùng.
 Vá lỗ thủng to nhất của thuyền trước, đừng đánh bóng mạn thuyền.
 
 ### Vòng lặp một ngày
-1. Lấy các ca sai, gom nhóm như tuần 9.
+1. Lấy các ca sai, gom nhóm như chặng 9.
 2. Chọn một nhóm. Viết giả thuyết: "Sai vì ảnh nghiêng làm mất dòng cuối."
 3. Kiểm giả thuyết trên 3 ca bằng tay trước khi code.
 4. Sửa **một** thứ.

@@ -1,4 +1,4 @@
-# Tuần 2
+# Chặng 2
 
 ## 0 | FastAPI: từ một dòng tới một API đàng hoàng
 FastAPI giống Express có TypeScript và Zod gắn sẵn. Bạn khai báo hình dạng dữ liệu, nó tự kiểm, tự báo lỗi và tự viết tài liệu.
@@ -68,7 +68,7 @@ Dữ liệu sai hình dạng thì FastAPI tự trả 422, bạn không phải vi
 
 ## 1 | Xây API hồ sơ doanh nghiệp
 ### Bước 1: tách nơi lưu dữ liệu
-Hãy tưởng tượng ổ cắm điện. Tuần này cắm bộ nhớ tạm, tuần sau rút ra cắm Postgres, bóng đèn không cần biết.
+Hãy tưởng tượng ổ cắm điện. Chặng này cắm bộ nhớ tạm, chặng sau rút ra cắm Postgres, bóng đèn không cần biết.
 ```python file=kyb/store.py
 from typing import Protocol
 
@@ -235,7 +235,7 @@ def upload(
 ```
 Tên file kiểu `../../etc/passwd` có thể ghi ra ngoài thư mục. Tự đặt tên bằng uuid là hết lo.
 
-**Tự thử:** thêm `GET /companies/{id}/documents`. Bạn sẽ thấy cần chỗ lưu danh sách tài liệu, đó là lý do tuần sau có Postgres.
+**Tự thử:** thêm `GET /companies/{id}/documents`. Bạn sẽ thấy cần chỗ lưu danh sách tài liệu, đó là lý do chặng sau có Postgres.
 
 ## 2 | Đăng nhập, phân trang và test
 ### Token
@@ -301,7 +301,7 @@ def require(role: str) -> Callable[..., User]:
 ```
 Luôn ghi rõ `algorithms=["HS256"]` khi giải mã. Nếu để token tự khai thuật toán, kẻ xấu có thể lợi dụng.
 
-Bản này dùng khi học. Với khách doanh nghiệp, việc đăng nhập giao cho SSO của họ (tuần 11).
+Bản này dùng khi học. Với khách doanh nghiệp, việc đăng nhập giao cho SSO của họ (chặng 11).
 
 ### Phân trang bằng con trỏ
 Trang 2 kiểu "bỏ qua 20 dòng" giống đánh dấu sách bằng số trang: ai chèn thêm trang là lệch. Con trỏ giống kẹp giấy vào đúng dòng cuối đã đọc. Code ở trên lấy dư một dòng (`limit + 1`) để biết còn trang sau hay không.
@@ -384,14 +384,22 @@ Fixture là phần chuẩn bị trước mỗi test, dòng sau `yield` là phầ
 
 **Tự thử:** xoá dòng kiểm quyền `require("reviewer")` rồi chạy test. Có đúng một test đỏ không? Nếu không có test nào đỏ khi bỏ phần bảo vệ, test đó vô dụng.
 
-## 3 | Chọn môn OMSCS cho nhẹ đầu
-Coi mỗi tuần như ba lô chỉ đựng được chừng đó sách. Công việc chính và 14 giờ của lộ trình đã chiếm phần lớn.
+## 3 | Hai môn OMSCS mà không đuối
+Coi mỗi tuần như ba lô chỉ đựng được chừng đó sách. Công việc chính và hai môn học đã chiếm gần đầy, nên lộ trình nghề chỉ còn khoảng 4 giờ mỗi tuần tới đầu tháng 5.
 
-- Lấy **một** môn. Ưu tiên CS 7650 (Natural Language), sau đó CS 7643 (Deep Learning).
-- Trước khi chốt, đọc giáo trình kỳ gần nhất và đếm số bài nộp, số kỳ thi, có làm nhóm không.
-- Ghi mọi hạn nộp vào lịch ngay ngày đầu. Tuần nào trùng tuần nặng của lộ trình thì dời lộ trình.
+### Đăng ký
+1. Xem time ticket, đăng ký **CS 6603** và **CS 7646** đúng giờ mở. Môn nào đầy thì vào danh sách chờ.
+2. Kiểm tra Degree Works đã hiện chuyên ngành Artificial Intelligence.
+3. Hỏi cố vấn: ba môn còn lại đã đủ để tốt nghiệp chưa, và hạn nộp đơn tốt nghiệp Summer 2027 là ngày nào.
 
-**Quy tắc tự cứu:** hai tuần liền không đủ giờ thì bỏ toàn bộ việc "nếu còn giờ". Bốn tuần liền thì giãn lộ trình thành 9 tháng. Đó là sửa kế hoạch, không phải thất bại.
+### Xếp lịch ngay tuần đầu
+- Đọc giáo trình hai môn, chép **mọi** hạn nộp và ngày thi vào một lịch chung.
+- Đánh dấu tuần nào hai môn cùng có bài lớn. Tuần đó nghỉ lộ trình nghề hoàn toàn.
+- Làm bài của CS 7646 sớm vài ngày. Môn này có nhiều bài code, dễ tốn giờ hơn bạn đoán.
+
+**Quy tắc tự cứu:** hai tuần liền không đủ giờ thì bỏ việc "nếu còn giờ". Vẫn thiếu thì dừng lộ trình nghề và giữ môn học. Dời ngày bắt đầu là sửa kế hoạch, không phải thất bại.
+
+**Tự thử:** mở lịch chung, chỉ ra ba tuần nặng nhất của kỳ. Chưa chỉ được thì bạn chưa chép đủ hạn nộp.
 
 ## 4 | Việc nền
 Gọi món xong bạn nhận số bàn, không đứng ở bếp chờ. API cũng vậy: nhận file, trả lời ngay, xử lý sau.
@@ -406,6 +414,6 @@ def make_report(tasks: BackgroundTasks) -> dict:
 `BackgroundTasks` chạy ngay trong tiến trình web. Server khởi động lại giữa chừng là **mất việc**.
 
 - Mất cũng không sao (gửi email thống kê nội bộ): dùng được.
-- Mất là có chuyện (xử lý hồ sơ khách): cần hàng đợi lưu trong database, sẽ làm ở tuần 4.
+- Mất là có chuyện (xử lý hồ sơ khách): cần hàng đợi lưu trong database, sẽ làm ở chặng 4.
 
 **Tự thử:** cho việc nền `time.sleep(10)`, gọi API, rồi tắt server ở giây thứ 3. Việc có xong không?

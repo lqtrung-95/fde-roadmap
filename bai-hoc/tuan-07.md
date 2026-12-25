@@ -1,13 +1,13 @@
-# Tuần 7
+# Chặng 7
 
 ## 0 | Trả nợ mà không kiệt sức
 Dọn phòng sau tiệc: nhặt thứ làm vấp chân trước, đồ trang trí tính sau.
 
-1. Mở phần 26 tuần, liệt kê việc bắt buộc còn thiếu của tuần 1–6.
-2. Mỗi việc trả lời một câu: "Tuần 8 có cần nó không?" Không cần thì gạch.
+1. Mở phần 26 chặng, liệt kê việc bắt buộc còn thiếu của chặng 1–6.
+2. Mỗi việc trả lời một câu: "Chặng 8 có cần nó không?" Không cần thì gạch.
 3. Còn lại tối đa hai việc. Làm hai việc đó, xong là nghỉ.
 
-**Những thứ tuần 8 thật sự cần:** API và Postgres chạy ở máy, test xanh, gọi được LLM. AWS chưa xong vẫn đi tiếp được.
+**Những thứ chặng 8 thật sự cần:** API và Postgres chạy ở máy, test xanh, gọi được LLM. AWS chưa xong vẫn đi tiếp được.
 
 Mỗi ngày Tết mở thẻ cần ôn 10 phút, hoặc không mở cũng được. Nghỉ là một phần của kế hoạch.
 

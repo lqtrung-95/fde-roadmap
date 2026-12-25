@@ -1,4 +1,4 @@
-# Tuần 8
+# Chặng 8
 
 ## 0 | Tìm đúng đoạn: chia nhỏ, từ khoá, ý nghĩa
 RAG là thi mở sách. Trước khi viết câu trả lời, phải lật đúng trang. Bài này lo phần lật trang.

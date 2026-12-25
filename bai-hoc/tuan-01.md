@@ -1,4 +1,4 @@
-# Tuần 1
+# Chặng 1
 
 ## 0 | Đọc tin tuyển FDE mà không bị lạc
 Đọc 10 tin tuyển giống như đi chợ xem 10 sạp trước khi nấu ăn. Bạn không mua hết. Bạn tìm món nào sạp nào cũng bày.
@@ -22,8 +22,8 @@ Tôi đã đọc hộ bốn tin thật (12/2026) và tách ra như sau:
 ### Mẫu bảng để bạn điền
 | Yêu cầu | Số tin nhắc | Bằng chứng tôi có | Cách lấp |
 |---|---|---|---|
-| Python production | 9/10 | chưa có | dự án KYB, tuần 1–6 |
-| Làm với khách | 8/10 | làm với đội nội bộ | pilot, tuần 13–17 |
+| Python production | 9/10 | chưa có | dự án KYB, chặng 1–6 |
+| Làm với khách | 8/10 | làm với đội nội bộ | pilot, chặng 13–17 |
 | React, TypeScript | 5/10 | mạnh | giữ, đưa lên đầu CV |
 
 **Tự thử:** tìm thêm 6 tin, điền bảng. Dòng nào nhiều tin nhắc mà cột bằng chứng trống là việc phải ưu tiên.
@@ -142,7 +142,7 @@ asyncio.run(main())   # [1, 2, 3] sau khoảng 1 giây
 ```
 Ba điểm khác JavaScript: phải tự khởi động bằng `asyncio.run`, gọi `load(1)` mà không await thì không chạy, và `time.sleep` làm đứng cả chương trình.
 
-**Tự thử, không nhìn lại bài:** viết dataclass `Invoice(id, amount)`, một hàm nhận danh sách và trả tổng các hoá đơn trên 1 triệu, ném `ValueError` nếu có số âm. Làm được trong 15 phút thì bạn có thể bỏ qua phần ôn Python của tuần này.
+**Tự thử, không nhìn lại bài:** viết dataclass `Invoice(id, amount)`, một hàm nhận danh sách và trả tổng các hoá đơn trên 1 triệu, ném `ValueError` nếu có số âm. Làm được trong 15 phút thì bạn có thể bỏ qua phần ôn Python của chặng này.
 
 ## 2 | Dựng repo Python có test và CI
 Bốn công cụ, đổi ra thứ bạn đã biết:

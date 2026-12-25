@@ -1,4 +1,4 @@
-# Tuần 24
+# Chặng 24
 
 ## 0 | Đọc phễu ứng tuyển của mình
 Đổ nước qua các rổ. Vá đúng cái rổ thủng, đừng đổ thêm nước.

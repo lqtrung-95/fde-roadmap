@@ -1,4 +1,4 @@
-# Tuần 20
+# Chặng 20
 
 ## 0 | Đóng vai với ba vị khách khó
 Tập đánh trống trước gương không bằng có người ngồi nghe. Nhờ bạn bè, hoặc nhờ AI đóng vai khách.

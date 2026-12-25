@@ -1,9 +1,9 @@
-# Tuần 25
+# Chặng 25
 
 ## 0 | Phỏng vấn thử lần hai
 Đo lại bằng cùng cái thước.
 
-Dùng lại phiếu chấm tuần 23, đề mới, nếu được thì cùng người chấm.
+Dùng lại phiếu chấm chặng 23, đề mới, nếu được thì cùng người chấm.
 
 | Vòng | Lần 1 | Lần 2 | Điều đã khác |
 |---|---|---|---|
@@ -15,7 +15,7 @@ Dùng lại phiếu chấm tuần 23, đề mới, nếu được thì cùng ng�
 
 Vòng nào vẫn 2 điểm thì ngày mai tập tiếp. Vòng nào từ 3 trở lên thì **để yên**, tập quá sẽ thành đọc thuộc.
 
-**Tự thử:** hỏi người chấm: "Nếu là anh, anh có tuyển em không? Điều gì khiến anh còn phân vân?" Câu trả lời thứ hai là việc của tuần này.
+**Tự thử:** hỏi người chấm: "Nếu là anh, anh có tuyển em không? Điều gì khiến anh còn phân vân?" Câu trả lời thứ hai là việc của chặng này.
 
 ## 1 | Câu hỏi ngược để nhận ra FDE thật
 Bạn cũng đang phỏng vấn họ. Mua nhà thì phải mở vòi nước xem.
@@ -75,4 +75,4 @@ Vận động viên không tập nặng ngay trước ngày thi.
 
 Đây là cơ hội sửa một câu trả lời yếu.
 
-**Tự thử:** không có lịch phỏng vấn nào thì quay lại bài đọc phễu của tuần 24, và nhắn cho hai người có thể giới thiệu.
+**Tự thử:** không có lịch phỏng vấn nào thì quay lại bài đọc phễu của chặng 24, và nhắn cho hai người có thể giới thiệu.

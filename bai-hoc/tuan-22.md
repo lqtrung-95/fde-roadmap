@@ -1,4 +1,4 @@
-# Tuần 22
+# Chặng 22
 
 ## 0 | Hai mươi câu xoáy vào dự án của bạn
 Trẻ con hỏi "vì sao" năm lần. Người thật sự làm trả lời được lần thứ năm.

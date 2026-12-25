@@ -1,4 +1,4 @@
-# Tuần 3
+# Chặng 3
 
 ## 0 | SQL từ join tới window function
 Dựng Postgres trong 1 phút:
@@ -291,7 +291,7 @@ docker exec kyb-db createdb -U postgres kyb_test
 export TEST_DATABASE_URL=postgresql://postgres:dev@localhost:5432/kyb_test
 uv run pytest -q
 ```
-`test_api.py` của tuần 2 vẫn xanh mà không sửa dòng nào. Đó là phần thưởng của việc tách ổ cắm.
+`test_api.py` của chặng 2 vẫn xanh mà không sửa dòng nào. Đó là phần thưởng của việc tách ổ cắm.
 
 **Tự thử:** xoá `with self.conn.transaction()` trong `create`, cho `_log` ném lỗi. Công ty có được tạo mà không có nhật ký không?
 

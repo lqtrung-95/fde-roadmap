@@ -1,4 +1,4 @@
-# Tuần 21
+# Chặng 21
 
 ## 0 | Làm take-home 5 giờ
 Đề luyện: "Xây trợ lý trả lời câu hỏi từ 30 trang tài liệu quy trình. Nộp code và README."
@@ -77,7 +77,7 @@ Tới đây bạn có khoảng 23 đơn. Dành 20 phút xem lại bảng.
 
 Hỏi một điều, về một vòng. Hỏi rộng thì chỉ nhận lại câu khách sáo.
 
-**Tự thử:** nếu 23 đơn mà chưa có 2 lời mời nào, đọc trước bài của tuần 24 ngay hôm nay.
+**Tự thử:** nếu 23 đơn mà chưa có 2 lời mời nào, đọc trước bài của chặng 24 ngay hôm nay.
 
 ## 3 | Hai bài code có bấm giờ
 1. **Bộ luật đơn giản** (30 phút): luật viết bằng dữ liệu, ví dụ `{"field": "amount", "op": "gt", "value": 100}`, ghép bằng `all` và `any`.

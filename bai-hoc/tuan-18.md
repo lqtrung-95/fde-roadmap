@@ -1,18 +1,18 @@
-# Tuần 18
+# Chặng 18
 
-## 0 | Tuần đệm: đóng lại cho gọn
-Trước kỳ thi, dọn bàn học để đầu óc nhẹ.
+## 0 | Chặng đệm: đóng lại cho gọn
+Trước chuyến đi xa, dọn nhà để đầu óc nhẹ.
 
-- Việc bắt buộc của tuần 13–17 còn thiếu: làm cái nào **chặn** việc nộp đơn. Thường là CV hoặc case study thứ hai.
-- Những thứ khác ghi vào một danh sách, không mở lại tới sau kỳ thi.
+- Việc bắt buộc của chặng 13–17 còn thiếu: làm cái nào **chặn** việc nộp đơn. Thường là CV hoặc case study thứ hai.
+- Những thứ khác ghi vào một danh sách, không mở lại tới khi nộp xong đợt đơn đầu.
 
 ### Lập danh sách 20 công ty (1 giờ)
 | Công ty | Vì sao hợp | Tin tuyển | Ai quen | Hạng |
 |---|---|---|---|---|
 | ... | làm AI cho kế toán | link | bạn đại học | A |
 
-- **Hạng A (6 nơi):** khớp và muốn đi. Để dành cho tuần 20 trở đi, khi bạn đã nói trôi chảy.
-- **Hạng B (10 nơi):** ổn. Nộp trước, tuần 19.
+- **Hạng A (6 nơi):** khớp và muốn đi. Để dành cho chặng 20 trở đi, khi bạn đã nói trôi chảy.
+- **Hạng B (10 nơi):** ổn. Nộp trước, chặng 19.
 - **Hạng C (4 nơi):** với cao.
 
 Đừng dùng nơi bạn thích nhất làm chỗ tập phỏng vấn.

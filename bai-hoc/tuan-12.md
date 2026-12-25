@@ -1,4 +1,4 @@
-# Tuần 12
+# Chặng 12
 
 ## 0 | Tấn công chính hệ thống của mình
 Muốn biết cửa chắc không thì tự đóng vai trộm. Danh sách [OWASP Top 10 cho LLM](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) là bản đồ các cửa sổ cần thử.

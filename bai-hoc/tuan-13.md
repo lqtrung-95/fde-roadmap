@@ -1,4 +1,4 @@
-# Tuần 13
+# Chặng 13
 
 ## 0 | Buổi tìm hiểu 60 phút với khách
 Bác sĩ hỏi "đau chỗ nào, từ bao giờ" trước khi nói tới thuốc. Buổi này bạn nói khoảng 20%, nghe 80%.

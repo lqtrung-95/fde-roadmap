@@ -1,4 +1,4 @@
-# Tuần 19
+# Chặng 19
 
 ## 0 | Nộp 8 đơn một tuần mà không cẩu thả
 Câu cá: đúng chỗ, đúng mồi, đều đặn. Không phải quăng cả thùng mồi xuống hồ.
@@ -28,7 +28,7 @@ Mang theo **thứ mới**, đừng chỉ hỏi "có tin gì chưa".
 Xin người ta mở hộ cửa thì đưa sẵn chìa khoá.
 
 ### Ai có thể giới thiệu
-Đồng nghiệp cũ, bạn học OMSCS, người bạn đã hỏi chuyện ở tuần 3, khách pilot.
+Đồng nghiệp cũ, bạn học OMSCS, người bạn đã hỏi chuyện ở chặng 3, khách pilot.
 
 ### Tin nhắn
 > Hi Minh, hope the logistics rollout settled down. The company has an opening for a forward-deployed engineer: [link]. It asks for people who can run discovery and ship, and I just finished a five-week pilot doing that: [link].

@@ -1,4 +1,4 @@
-# Tuần 23
+# Chặng 23
 
 ## 0 | Phỏng vấn thử trọn vòng
 Tổng duyệt trước đêm diễn: mặc đồ diễn, đúng giờ, không dừng giữa chừng.

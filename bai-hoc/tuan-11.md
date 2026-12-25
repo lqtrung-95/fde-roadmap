@@ -1,4 +1,4 @@
-# Tuần 11
+# Chặng 11
 
 ## 0 | Viết MCP server
 Ổ cắm chuẩn. Bạn làm một ổ, nhiều loại ứng dụng AI cắm vào được.

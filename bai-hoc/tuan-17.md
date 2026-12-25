@@ -1,7 +1,7 @@
-# Tuần 17
+# Chặng 17
 
 ## 0 | Báo cáo kết quả pilot
-Lật lại vạch trên tường tuần 13 và đo lại đúng cách cũ.
+Lật lại vạch trên tường chặng 13 và đo lại đúng cách cũ.
 
 ### Mẫu một trang (số minh hoạ)
 > **Kết luận.** Thời gian chạm tay mỗi hoá đơn giảm từ 11 xuống 5 phút (trung vị). Đề nghị dùng tiếp cho 3 nhà cung cấp hiện tại, chưa mở rộng sang hợp đồng.

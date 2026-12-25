@@ -1,4 +1,4 @@
-# Tuần 26
+# Chặng 26
 
 ## 0 | Tự chấm Cổng 4
 | Câu hỏi | Trả lời bằng số |
@@ -9,7 +9,7 @@
 | Vòng nào trượt nhiều nhất? | |
 | Bao nhiêu người đã dùng thứ bạn làm? | |
 
-**Có offer:** dùng bảng câu hỏi ngược của tuần 25 để chấm, rồi quyết.
+**Có offer:** dùng bảng câu hỏi ngược của chặng 25 để chấm, rồi quyết.
 
 **Chưa có offer, đã vào vòng cuối:** bạn rất gần. Chạy tiếp 8–12 tuần, giữ nguyên hướng, sửa một vòng.
 
@@ -42,7 +42,7 @@ Một chân không bước được hai đường.
 | Hướng | Hợp khi | Việc 4 tuần đầu |
 |---|---|---|
 | Nhận việc FDE | có offer đạt điều kiện | hỏi khách đầu tiên là ai, đọc 3 lần triển khai cũ |
-| Làm AI nội bộ ở công ty hiện tại | sếp ủng hộ, có bài toán thật | chọn một đội, làm lại quy trình tuần 13–17 |
+| Làm AI nội bộ ở công ty hiện tại | sếp ủng hộ, có bài toán thật | chọn một đội, làm lại quy trình chặng 13–17 |
 | AI Product Engineer | thích xây hơn đi khách | đổi thứ tự CV, nộp 10 nơi |
 | Chạy tiếp 12 tuần | đã vào vòng cuối | giữ nhịp 4 đơn mỗi tuần, sửa một vòng |
 
@@ -57,7 +57,7 @@ Một chân không bước được hai đường.
 Người đã mở cửa cho bạn nên biết bạn đi tới đâu.
 
 ### Gửi cho ai
-Khách pilot, người đã trả lời câu hỏi của bạn ở tuần 3, người giới thiệu, người phỏng vấn thử.
+Khách pilot, người đã trả lời câu hỏi của bạn ở chặng 3, người giới thiệu, người phỏng vấn thử.
 
 ### Mẫu
 > "Chị Hoa ơi, hôm nay em ngồi tổng kết sáu tháng. Buổi đầu chị nói 'mệt nhất là khoản gọi lại', câu đó đổi hẳn thứ em làm. Em cảm ơn chị đã cho em ngồi cạnh xem cả tuần. Công cụ còn trục trặc gì chị cứ nhắn em nhé."
