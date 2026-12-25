@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Học FDE trong 26 tuần</title>
+<meta name="description" content="Lộ trình tự học Forward Deployed Engineer trong 26 tuần, có bài tập và giải thích kiểu ELI5.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#0c0c0c,#f6f1ee);--mute:light-dark(#5a5654,#b5aaa4);--line:light-dark(#d9d6d4,#3a302b);--soft:light-dark(#f3f1f0,#1f1714);--hot:#ff4a1c;--hotink:light-dark(#b92a05,#ff7a55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,52px)}h2{font-size:clamp(32px,4.4vw,42px)}h3{font-size:24px;font-weight:700}
+p{margin:0;max-width:68ch}a{color:inherit;text-decoration-color:var(--hot);text-decoration-thickness:2px;text-underline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--hotink);outline-offset:2px}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+section.w{padding-block:clamp(36px,5vw,64px)}
+.btn{min-height:44px;padding:8px 16px;border:2px solid var(--ink);background:none;font-weight:600;border-radius:0}
+.btn.f{background:var(--ink);color:var(--bg)}.m{color:var(--mute);font-size:14px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero .w{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 48px;padding-block:32px 8px;align-items:end}
+.hero p{margin-top:12px}.now{border-top:4px solid var(--ink);padding-top:10px}
+.now b{font:800 44px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.bars{display:flex;align-items:flex-end;height:clamp(230px,38vh,330px);margin:0}
+.bars button{flex:1;height:100%;border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.bars i{display:block;background:var(--hot);position:relative;width:100%}
+.bars i u{position:absolute;inset:auto 0 0;background:var(--ink)}
+.bars span{font:700 15px/1 "Barlow Condensed",sans-serif;padding-bottom:5px;text-align:center}
+.bars [aria-pressed=true] span{font-size:26px;font-weight:800}
+.bars button:last-child span{direction:rtl}
+.bars [aria-pressed=true] i{box-shadow:inset 0 6px var(--ink)}
+.ph{display:grid;grid-template-columns:7fr 5fr 6fr 8fr;background:var(--ink);color:var(--bg)}
+.ph div{padding:10px 12px;font-weight:600;font-size:14px;line-height:1.3;border-left:2px solid var(--bg)}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:2px solid var(--ink);z-index:5}
+nav .w{display:flex;gap:24px}nav a{flex:none;padding:12px 0;font-weight:600;font-size:15px;text-decoration:none}
+@media(max-width:700px){.hero .w{grid-template-columns:minmax(0,1fr)}.bars span{font-size:13px}.ph div{padding:8px 5px;font-size:13px}}
+</style>
+<header class="hero">
+  <div class="w">
+    <div><h1>Học FDE trong 26 tuần</h1>
+      <p>Lộ trình tự học Forward Deployed Engineer cho người đã biết lập trình web. Mỗi tuần có khái niệm giải thích dễ hiểu, bài tập kèm lời giải và một sản phẩm phải làm ra.</p></div>
+    <div class="now"><b id="pct">0%</b> <span id="pctx">việc bắt buộc đã xong</span><p class="m" id="save" role="status">Đang mở tiến độ…</p><p id="nx" style="margin:10px 0"></p><button class="btn f" id="nxb">Mở việc này</button><p style="margin-top:10px"><button class="btn" id="bk">Sao lưu tiến độ</button> <button class="btn" id="rs">Khôi phục</button><input type="file" id="rf" accept=".json" hidden></p><p class="m" id="bm" role="status"></p></div>
+  </div>
+  <div class="bars" id="bars" aria-label="Số giờ học mỗi tuần, bấm để mở tuần"></div>
+  <div class="ph"><div>Backend, dữ liệu, cloud</div><div>LLM chạy thật</div><div>Khách hàng thật</div><div>Phỏng vấn và ứng tuyển</div></div>
+</header>
+<nav aria-label="Các phần"><div class="w scroll"><a href="#tuan">Tuần này</a><a href="#khai-niem">Khái niệm</a><a href="#lich">26 tuần</a><a href="#du-an">Dự án</a><a href="#cong">Cổng kiểm tra</a><a href="#phong-van">Phỏng vấn</a><a href="#thi-truong">Thị trường</a><a href="#tai-lieu">Tài liệu</a></div></nav>
+
+<style>
+.wk{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:20px}.wk select{min-height:44px;border:2px solid var(--ink);background:var(--bg);padding:0 10px;flex:1 1 180px;max-width:420px;font-size:16px}
+.two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px 48px;margin-top:22px}
+.task{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 12px;padding:13px 0;border-top:1px solid var(--line);cursor:pointer}
+.task input{width:24px;height:24px;accent-color:var(--hot);margin:1px 0 0}
+.task .h{font:700 20px/1.2 "Barlow Condensed",sans-serif;white-space:nowrap}.task small{display:block;font-size:14px;color:var(--mute)}
+.task:has(:checked) .t{text-decoration:line-through;color:var(--mute)}
+.side>div{background:var(--soft);padding:18px;margin-bottom:12px}.side h3{margin-bottom:6px}
+.side .out{background:var(--hot);color:#0c0c0c}
+.side textarea,.side input{width:100%;font-size:16px;border:1px solid var(--mute);background:var(--bg);padding:10px;margin-top:4px;min-height:44px}
+.side label{display:block;margin-top:10px;font-weight:600;font-size:15px}
+.ev{display:inline-block;background:var(--ink);color:var(--bg);padding:4px 10px;font-size:14px;font-weight:600;margin:12px 8px 0 0}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="w" id="tuan">
+  <div class="wk"><button class="btn" id="prev">Tuần trước</button><select id="pick" aria-label="Chọn tuần"></select><button class="btn" id="next">Tuần sau</button><button class="btn" id="today">Về tuần hiện tại</button></div>
+  <h2 id="wt"></h2><p id="wg" style="margin-top:10px"></p><div id="wev"></div><p id="wl" style="margin-top:10px"></p>
+  <div class="two"><div id="tasks"></div>
+    <div class="side"><div class="out"><h3>Phải có trong tay</h3><p id="wo"></p></div>
+      <div><h3>Đạt khi</h3><p id="wp"></p></div>
+      <div><h3>Nhật ký tuần</h3><label for="hrs">Số giờ đã học</label><input id="hrs" type="number" min="0" max="80" step="0.5" inputmode="decimal">
+      <label for="note">Vướng gì, học được gì</label><textarea id="note" rows="4"></textarea>
+      <button class="btn f" id="copy" style="margin-top:12px;width:100%">Copy báo cáo tuần</button></div></div></div>
+  <style>
+  .les{margin-top:44px}.les>p{margin-top:8px}.cards{margin-top:16px}
+  .cc{border-top:2px solid var(--ink)}.cc:last-child{border-bottom:2px solid var(--ink)}
+  .cc>summary{display:flex;gap:12px;align-items:baseline;justify-content:space-between;list-style:none}.cc>summary::-webkit-details-marker{display:none}
+  .cc>summary::after{content:"Mở";font:600 15px "Be Vietnam Pro",sans-serif;color:var(--hotink);flex:none}.cc[open]>summary::after{content:"Đóng"}
+  .cc>summary span:first-child{flex:1;overflow-wrap:anywhere}.cc>summary .m{font:400 14px "Be Vietnam Pro",sans-serif}
+  .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;padding-bottom:26px}.in h4{margin:0 0 4px;font-size:15px}.in>div>*+h4{margin-top:18px}
+  .eli{background:var(--hot);color:#0c0c0c;padding:18px;font-size:18px;line-height:1.5}
+  pre{margin:0;overflow-x:auto;max-width:100%;background:var(--soft);padding:14px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;tab-size:4}
+  .fl{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;padding:0;list-style:none}.fl li{position:relative;max-width:calc(100% - 20px);border:2px solid var(--ink);padding:8px 10px;font-size:15px;font-weight:600;flex:0 1 auto}
+  .fl li:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:9px solid var(--ink);border-right:0}
+  .qa{background:var(--soft);padding:14px;margin-top:18px}.qa details,.ex details{border:0}.qa summary,.ex summary{font:600 15px "Be Vietnam Pro",sans-serif;padding:12px 0 6px;color:var(--hotink);min-height:44px}
+  .rate{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .ex{border-top:2px solid var(--ink);padding:18px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}.ex h4{font:700 24px/1.1 "Barlow Condensed",sans-serif;margin:0}.ex p{white-space:pre-line;overflow-wrap:anywhere}.ex pre{margin-top:12px}.ex .ok{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}.ex .ok input{width:24px;height:24px;accent-color:var(--hot)}
+  .dm{border:2px solid var(--ink);padding:14px}.dm .btn{margin:8px 8px 0 0}.dm input[type=range]{width:100%;height:44px;accent-color:var(--hot)}.dm p{margin-top:8px}.dm b.big{font:800 34px/1 "Barlow Condensed",sans-serif}
+  .bar{height:30px;background:var(--hot);color:#0c0c0c;padding:3px 8px;font-weight:600;font-size:14px;white-space:nowrap;margin:6px 0;min-width:4px}
+  .cells{display:flex;gap:4px;margin:8px 0}.cells span{flex:1;height:38px;border:1px solid var(--mute);display:grid;place-items:center;font-size:14px}.cells .on{border:3px solid var(--ink)}.cells .hit{background:var(--hot);color:#0c0c0c;font-weight:700}
+  .dm svg{width:100%;display:block}.dm svg text{font:600 13px "Be Vietnam Pro",sans-serif;fill:var(--ink)}
+  @media(max-width:760px){.in{grid-template-columns:minmax(0,1fr)}.eli{font-size:17px}}
+  </style>
+  <div class="les" id="hieu"><h2>Hiểu trước khi làm</h2><p id="hsub">Đọc phần ví von, tự trả lời câu hỏi, rồi thử giải thích lại bằng lời của bạn. Chưa trôi chảy thì bấm “Chưa vững”, thẻ sẽ quay lại vào ngày mai.</p><div class="cards" id="cards"></div></div>
+  <div class="les" id="bai-tap"><h2>Bài tập</h2><p>Tự làm trước, chưa nhờ AI. Kẹt quá nửa thời gian thì mở gợi ý. Xem lời giải xong, đóng lại và làm lại từ đầu.</p><div class="cards" id="exs"></div></div>
+</section>
+
+<style>
+.fb{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}.fb input{flex:1 1 240px;max-width:460px;min-height:44px;border:2px solid var(--ink);background:var(--bg);padding:0 12px;font-size:16px}.fb [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:0 32px}.lib button{border:0;border-top:1px solid var(--line);background:none;text-align:left;padding:10px 0;min-height:60px}.lib b{display:block}
+</style>
+<section class="w" id="khai-niem"><h2><span id="lt"></span> khái niệm, tra bất cứ lúc nào</h2><p id="ld" style="margin-top:10px"></p>
+  <div class="fb"><input id="lq" type="search" placeholder="Tìm: embedding, index, phạm vi…" aria-label="Tìm khái niệm"><button class="btn" id="lf" aria-pressed="false">Chỉ hiện thẻ cần ôn</button></div><div class="lib" id="lib"></div></section>
+
+<style>
+.rhy{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:20px 0 8px;align-items:end;height:150px}
+.rhy div{background:var(--ink);color:var(--bg);display:flex;flex-direction:column;justify-content:flex-end;padding:8px;font-size:14px}.rhy b{font:800 28px/1 "Barlow Condensed",sans-serif}
+.rhy .we{background:var(--hot);color:#0c0c0c}
+details{border-top:2px solid var(--ink)}summary{cursor:pointer;padding:16px 0;font:700 26px/1.1 "Barlow Condensed",sans-serif}
+.row{display:grid;grid-template-columns:44px 116px minmax(0,1fr) 62px;gap:12px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:11px 0;min-height:44px;align-items:baseline}
+.row b{font:800 22px/1 "Barlow Condensed",sans-serif}.row .d{text-align:right;font-variant-numeric:tabular-nums}
+.set{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}.set input{min-height:44px;border:2px solid var(--ink);background:var(--bg);padding:0 10px;font-size:16px}
+@media(max-width:600px){.row{grid-template-columns:28px minmax(0,1fr) 46px}.row .m{grid-column:2;grid-row:2}.row .d{grid-column:3;grid-row:1}.rhy div{padding:6px 4px;font-size:13px}}
+</style>
+<section class="w" id="lich">
+  <h2>Tuần thường khoảng 14 giờ, chia thành 19 block 45 phút</h2>
+  <div class="rhy" id="rhy"></div>
+  <p class="m">Số block mỗi ngày. Giờ học OMSCS tính riêng. Việc ghi “nếu còn giờ” được phép bỏ. Tuần nào trễ thì cắt phần này trước, không cắt việc với khách hàng.</p>
+  <div class="set"><label for="start">Ngày bắt đầu (thứ Hai)</label><input type="date" id="start"><span class="m">Đổi ngày thì cả 26 tuần dời theo.</span></div>
+  <div id="phases" style="margin-top:24px"></div>
+</section>
+
+<style>
+.inv{background:var(--hot);color:#0c0c0c}.inv .m{color:#0c0c0c}.inv a{text-decoration-color:#0c0c0c}
+.pj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:26px}.pj ul{padding-left:18px;margin:12px 0}.pj li{margin-bottom:7px}.pj p{margin-top:8px}
+.pj>div{border-top:4px solid #0c0c0c;padding-top:12px}
+@media(max-width:860px){.pj{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="inv"><section class="w" id="du-an">
+  <h2>Ba dự án chứng minh bạn làm được việc FDE</h2>
+  <div class="pj">
+    <div><h3>KYB Copilot</h3><p class="m">Tuần 2 đến 12</p><p>Agent rà soát hồ sơ doanh nghiệp: đọc giấy tờ, dựng cây sở hữu, đối chiếu danh sách, trích nguồn, chuyển ca khó cho người duyệt.</p>
+      <ul><li>Eval từ 60 ca, chạy trong CI</li><li>Mọi kết luận có trích dẫn tới trang tài liệu</li><li>Có audit log, phân quyền, che dữ liệu cá nhân</li><li>Biết rõ chi phí và độ trễ mỗi hồ sơ</li><li>Giao diện người duyệt bằng React</li></ul>
+      <p><b>Chỉ dùng dữ liệu giả.</b> Không mang dữ liệu, tài liệu hay mã nguồn của nơi bạn làm việc vào dự án.</p></div>
+    <div><h3>Pilot với một khách thật</h3><p class="m">Tuần 13 đến 17</p><p>Một doanh nghiệp nhỏ, một quy trình lặp lại, năm tuần. Ví dụ: nhập hoá đơn cho văn phòng kế toán, trả lời báo giá cho xưởng, tra cứu quy trình cho phòng khám.</p>
+      <ul><li>Có số đo trước và sau</li><li>Phạm vi viết trong một trang, hai bên đồng ý</li><li>Người dùng tự thao tác được khi bạn vắng mặt</li><li>Bàn giao kèm runbook</li></ul>
+      <p><b>Trước khi nhận khách:</b> đọc quy định làm việc ngoài và xung đột lợi ích trong hợp đồng lao động. Chưa chắc thì hỏi HR. Phương án thay thế là một đội nội bộ.</p></div>
+    <div><h3>SongHanzi có eval</h3><p class="m">Tuần 9, làm thêm</p><p>Sản phẩm đã có người dùng. Phần còn thiếu là bằng chứng AI trả lời đúng.</p>
+      <ul><li>50 câu giải thích được người giỏi tiếng Trung chấm</li><li>Ba nhóm lỗi phổ biến nhất</li><li>Điểm trước và sau khi sửa</li></ul>
+      <p>Đây là câu chuyện “tôi vận hành AI cho người dùng thật” khi phỏng vấn.</p></div>
+  </div>
+</section></div>
+
+<style>
+.gt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px;margin-top:24px}.gt>div{border-top:4px solid var(--ink);padding-top:12px}.gt .task{grid-template-columns:28px minmax(0,1fr)}.gt p{margin-top:10px}
+@media(max-width:760px){.gt{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="w" id="cong"><h2>Bốn cổng: không qua thì sửa kế hoạch, đừng học tiếp</h2><div class="gt" id="gates"></div></section>
+
+<style>
+.rd{display:grid;gap:3px;margin:22px 0 32px}.rd div{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;padding:12px 14px;background:var(--soft)}.rd .k{background:var(--hot);color:#0c0c0c}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:9px 0}
+.ct{display:flex;align-items:center;gap:4px}.ct button{width:44px;height:44px;border:1px solid var(--mute);background:none;font-size:20px}.ct b{min-width:30px;text-align:center;font:700 22px/1 "Barlow Condensed",sans-serif}
+@media(max-width:600px){.rd div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="w" id="phong-van"><h2>Vòng tình huống quyết định nhiều hơn vòng code</h2>
+  <p style="margin-top:12px">Thường 5 đến 8 vòng trong 3 đến 6 tuần. Đây là tổng hợp từ ứng viên kể lại, không phải quy trình chính thức của hãng nào.</p>
+  <div class="rd">
+    <div><b>Recruiter, 30 phút</b><span>Vì sao FDE, vì sao công ty này, có đi công tác được không.</span></div>
+    <div><b>Hiring manager, 45–60 phút</b><span>Đào sâu một dự án. Dùng pilot, vì có khách và có số.</span></div>
+    <div><b>Code thực dụng, 60 phút</b><span>Đọc dữ liệu bẩn, rate limiter, pipeline nhỏ. Ít đánh đố thuật toán.</span></div>
+    <div><b>System design, 60 phút</b><span>Hệ thống doanh nghiệp có bảo mật, hệ cũ, phân quyền.</span></div>
+    <div class="k"><b>Decomposition, 45–60 phút</b><span>Đề mơ hồ, phải tự hỏi, tự cắt phạm vi, ra kế hoạch. Khó nhất và hay quyết định kết quả.</span></div>
+    <div class="k"><b>Đóng vai khách, 45 phút</b><span>Báo tin xấu, nói không, giải thích giới hạn của AI.</span></div>
+    <div><b>Take-home, 3–5 giờ</b><span>Một số AI lab dùng. Xây trên API rồi trình bày, eval là chỗ tạo khác biệt.</span></div>
+    <div><b>Hành vi và giá trị, 45–60 phút</b><span>Trách nhiệm, phán đoán, cách xử lý thất bại.</span></div>
+  </div>
+  <h3>Cách mở một đề decomposition</h3>
+  <p style="margin:8px 0 28px">Ai dùng và họ đang làm gì hôm nay? Thành công đo bằng số nào? Có dữ liệu gì, ai giữ? Sau đó chọn lát cắt nhỏ nhất có giá trị, nói rõ giả định, nêu rủi ro lớn nhất, rồi vẽ kế hoạch 2 tuần và 3 tháng. Đừng đọc khung thuộc lòng, hãy bám vào đề.</p>
+  <div id="drills"></div>
+</section>
+
+
+
+<style>
+.mk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 56px;margin-top:24px}.hb{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:8px}.hb div{background:var(--hot);color:#0c0c0c;font:800 24px/1 "Barlow Condensed",sans-serif;padding:9px;min-width:54px}
+.mk p{margin-bottom:14px}@media(max-width:760px){.mk{grid-template-columns:minmax(0,1fr)}.hb{grid-template-columns:116px minmax(0,1fr)}}
+</style>
+<section class="w" id="thi-truong"><h2>Nhà tuyển dụng nhắc tới tích hợp, agent và Python nhiều nhất</h2>
+  <div class="mk"><div><div id="mk"></div><p class="m">Tỉ lệ tin tuyển FDE có nhắc tới. Nguồn: <a href="https://fourweekmba.com/ai-68-percent-of-forward-deployed-engineer-jobs-ask-for-ai-agents/">FourWeekMBA</a>. Số khác nhau giữa các khảo sát: Python là 66% theo <a href="https://bloomberry.com/blog/i-analyzed-1000-forward-deployed-engineer-jobs-what-i-learned/">Bloomberry</a> và 55% theo <a href="https://scoutify.com/jobs/forward-deployed-engineer/skills/">Scoutify</a>.</p></div>
+  <div><p><b>37%</b> tin có nêu số năm chỉ cần tối thiểu 0–3 năm, 33% cần 4–5 năm (Scoutify, 11/2026).</p><p><b>17%</b> tin ghi remote, 61% làm trực tiếp. Muốn remote thì phải nộp rộng hơn.</p><p><b>AWS</b> được nhắc nhiều hơn Azure và Google Cloud, nên lộ trình chọn AWS.</p><p>Đọc kỹ JD: nếu không có dòng nào nói viết code production, đó nhiều khả năng là việc sales hoặc hỗ trợ được đổi tên.</p><p class="m">Các khảo sát chủ yếu dựa trên thị trường Mỹ.</p></div></div>
+</section>
+
+<style>.rs{columns:2;column-gap:56px;margin-top:22px}.rs div{break-inside:avoid;border-top:1px solid var(--line);padding:12px 0}.rs span{display:block;font-size:15px;color:var(--mute)}@media(max-width:760px){.rs{columns:1}}
+.om{background:var(--soft);padding:22px;margin-top:32px}.om p{margin-top:8px}</style>
+<section class="w" id="tai-lieu"><h2>Ít tài liệu, học đúng lúc cần</h2><div class="rs" id="res"></div>
+  <div class="om"><h3>OMSCS trong sáu tháng này</h3><p>Kỳ Spring 2027 khai giảng ngày 11/1 theo <a href="https://www.registrar.gatech.edu/registration/calendars">lịch dự kiến của Georgia Tech</a>. Chỉ nên lấy một môn. CS 7650 Natural Language sát việc FDE nhất, CS 7643 Deep Learning là lựa chọn thứ hai. Cả hai được <a href="https://omscs.gatech.edu/specialization-machine-learning">trang chuyên ngành ML</a> đánh dấu có bản online. CS 7652 Large Language Models và CS 6222 Machine Learning Systems thì không.</p><p>Nếu đã đăng ký môn nặng, giảm lộ trình còn các việc bắt buộc.</p></div>
+</section>
+
+<script src="lessons.js"></script>
+<script>
+{
+const C=window.CONCEPTS||[],X=window.EXERCISES||[];
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const L={
+jd:['Phân tích 1.000 tin FDE','https://bloomberry.com/blog/i-analyzed-1000-forward-deployed-engineer-jobs-what-i-learned/','Đọc trước khi đọc JD, để phân biệt ba kiểu FDE. Tuần 1.'],
+py:['Python Tutorial','https://docs.python.org/3/tutorial/','Lướt nhanh, dừng ở module, exception, class. Tuần 1.'],
+uv:['uv','https://docs.astral.sh/uv/','Quản lý gói và môi trường Python. Tuần 1.'],
+fa:['FastAPI Tutorial','https://fastapi.tiangolo.com/tutorial/','Làm theo từng bước rồi áp vào KYB. Tuần 2.'],
+pg:['PostgreSQL Tutorial','https://www.postgresql.org/docs/current/tutorial.html','Phần Advanced Features cho window function. Tuần 3.'],
+dk:['Docker Get Started','https://docs.docker.com/get-started/','Tuần 5.'],
+aws:['Amazon ECS','https://docs.aws.amazon.com/ecs/','Chạy container trên Fargate. Đặt cảnh báo chi phí trước. Tuần 5.'],
+tf:['Terraform trên AWS','https://developer.hashicorp.com/terraform/tutorials/aws-get-started','Làm thêm. Tuần 5.'],
+ac:['Claude Academy, Build with Claude','https://academy.claude.com/collections/build-with-claude','Tìm khoá “Building with the Claude API” và “Introduction to Model Context Protocol”. Miễn phí. Tuần 6 và 11.'],
+ag:['Building effective agents','https://www.anthropic.com/engineering/building-effective-agents','Khi nào không cần agent. Phần công cụ đã cũ, phần nguyên lý còn dùng tốt. Tuần 10.'],
+vec:['pgvector','https://github.com/pgvector/pgvector','Tìm kiếm vector ngay trong Postgres. Tuần 8.'],
+ev:['AI Evals FAQ của Hamel Husain và Shreya Shankar','https://hamel.dev/blog/posts/evals-faq/','Tài liệu quan trọng nhất trong danh sách. Tuần 9.'],
+ae:['Demystifying evals for AI agents','https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents','Cách chấm agent nhiều bước. Tuần 9 và 10.'],
+hf:['Hugging Face Agents Course','https://huggingface.co/learn/agents-course','Miễn phí, làm thêm. Tuần 10.'],
+mcp:['Model Context Protocol','https://modelcontextprotocol.io','Tài liệu gốc để viết server. Tuần 11.'],
+ow:['OWASP Top 10 cho ứng dụng LLM, bản 2026','https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/','Dùng làm checklist tấn công thử. Tuần 12.'],
+lf:['Langfuse','https://langfuse.com/docs','Một lựa chọn mã nguồn mở để xem trace. Tuần 12.'],
+mt:['The Mom Test','https://www.momtestbook.com','Sách ngắn về cách hỏi khách để nghe sự thật. Tuần 4.'],
+pl:['Palantir Getting Hired','https://www.palantir.com/careers/getting-hired/','Có hướng dẫn chính thức về câu hỏi mở. Tuần 16.'],
+iv:['Câu hỏi phỏng vấn FDE theo vòng','https://www.aicodex.to/articles/forward-deployed-engineer-interview-questions','Tổng hợp từ ứng viên. Tuần 19.']};
+const K={code:'Code',ai:'AI',ops:'Cloud',cust:'Khách hàng',itv:'Nghề nghiệp'};
+// [việc, giờ, loại, bắt buộc, tài liệu]
+const W=[
+['Python cho người đã giỏi TypeScript','Viết được Python như một ngôn ngữ làm việc và biết thị trường đang cần gì.',[['Đọc 10 JD FDE ở Việt Nam, remote và Singapore. Lập bảng yêu cầu lặp lại và chỗ bạn còn thiếu',2,'itv',1,'jd'],['Học type hints, dataclass, exception, module, asyncio. So từng ý với TypeScript',5,'code',1,'py'],['Dựng repo với uv, ruff, pytest và GitHub Actions',2,'code',1,'uv'],['Viết CLI đọc CSV bẩn 500 dòng, xuất JSON sạch và báo cáo lỗi, có test',4,'code',1],['Giải 5 bài xử lý chuỗi và dữ liệu bằng Python',2,'code',0]],'Repo fde-lab có CLI, test và CI xanh.','Bạn viết lại được phần đọc và làm sạch CSV trong 45 phút mà không nhờ AI.'],
+['API có khung xương đàng hoàng','Dựng backend đầu tiên của KYB Copilot.',[['Học routing, Pydantic, dependency, xử lý lỗi',4,'code',1,'fa'],['API hồ sơ doanh nghiệp: tạo, sửa, liệt kê, tải tài liệu lên',4,'code',1],['Đăng nhập, phân trang, test tích hợp',3,'code',1],['Chốt một môn OMSCS cho kỳ Spring và đặt giờ học cố định',1,'itv',1],['Chuyển việc xử lý tài liệu sang tác vụ nền',2,'code',0]],'API KYB chạy ở máy, có tài liệu OpenAPI và test.','Người khác clone repo và chạy được trong 10 phút.'],
+['Postgres và SQL đủ để đi phỏng vấn','Mô hình hoá cây sở hữu doanh nghiệp, viết được truy vấn khó.',[['Join, CTE, window function, index, đọc EXPLAIN',4,'code',1,'pg'],['Thiết kế bảng: công ty, cá nhân, tỉ lệ sở hữu, tài liệu, lần kiểm tra, audit log',3,'code',1],['Nối API với Postgres, thêm migration',3,'code',1],['Nói chuyện 30 phút với một FDE hoặc solutions engineer. Hỏi tuần làm việc thật của họ',1.5,'cust',1],['Tìm chủ sở hữu hưởng lợi cuối bằng recursive CTE',2,'code',0]],'Schema có migration và 10 truy vấn kèm giải thích.','Bạn giải thích được vì sao một truy vấn chậm và sửa nó bằng index.'],
+['Dữ liệu bẩn và tích hợp hệ thống','Nhập dữ liệu từ nhiều nguồn mà không vỡ và không trùng.',[['Pipeline nhập từ CSV, API phân trang và PDF giả, có retry và backoff',5,'code',1],['Nhận webhook, chống xử lý trùng',3,'code',1],['Tự viết rate limiter trong 60 phút, sau đó viết test',2,'itv',1],['Hỏi chuyện người thứ nhất về việc thủ công tốn giờ nhất của họ. Chưa chào giải pháp',1.5,'cust',1,'mt'],['Kết nối một API dùng OAuth 2',2,'code',0]],'Pipeline chạy lại nhiều lần vẫn cho cùng kết quả.','Tắt ngang giữa chừng rồi chạy tiếp, không mất và không trùng bản ghi.'],
+['Đưa lên cloud và quay lui được','Từ máy cá nhân lên AWS với CI/CD.',[['Dockerfile nhiều tầng, compose cho API và Postgres',3,'ops',1,'dk'],['Đặt cảnh báo chi phí, rồi triển khai container, database và secret lên AWS',5,'ops',1,'aws'],['Tự động triển khai từ GitHub Actions, thử quay lui một bản lỗi',2,'ops',1],['Hỏi chuyện người thứ hai và thứ ba',2,'cust',1,'mt'],['Mô tả hạ tầng bằng Terraform',3,'ops',0,'tf']],'URL thật cho API KYB, có pipeline triển khai.','Quay lui bản lỗi trong dưới 5 phút.'],
+['Gọi LLM và nhận về dữ liệu có cấu trúc','Bước đầu tiên của phần AI, làm gọn trước Tết.',[['API message, streaming, structured output, tool use, prompt caching',4,'ai',1,'ac'],['Trích xuất giấy đăng ký doanh nghiệp giả thành JSON theo schema, có kiểm tra lỗi',4,'ai',1],['Tự chấm Cổng 1',1,'itv',1]],'Endpoint nhận tài liệu và trả JSON hợp lệ.','20 tài liệu giả chạy hết, trường nào không chắc thì báo không chắc.'],
+['Tuần đệm','Nghỉ là chính. Trả nợ nếu còn việc bắt buộc chưa xong.',[['Làm nốt việc bắt buộc còn thiếu của tuần 1–6',3,'code',1],['Viết một trang về ba bài toán nghe được từ người dùng, chọn một để làm pilot',2,'cust',1]],'Một bài toán pilot và một phương án dự phòng.','Bạn nói được ai đang đau, đau bao nhiêu giờ mỗi tuần.'],
+['RAG có trích dẫn và có số đo','Trả lời câu hỏi từ tài liệu và chứng minh nó tìm đúng chỗ.',[['Chia đoạn, embedding, tìm kiếm lai, rerank',3,'ai',1,'vec'],['RAG trên văn bản quy định KYC công khai, câu trả lời dẫn tới đúng trang',5,'ai',1],['Gán nhãn 30 câu hỏi, đo recall@5',3,'ai',1],['Quay demo 5 phút bằng tiếng Anh cho người không làm kỹ thuật',1,'cust',1],['So sánh có và không có rerank',2,'ai',0]],'Báo cáo retrieval một trang, có bảng số.','Bạn chỉ ra được 5 câu hệ thống trả lời sai và vì sao.'],
+['Eval: kỹ năng tạo khác biệt','Chuyển từ “trông có vẻ ổn” sang con số.',[['Đọc phần error analysis và cách dùng LLM làm giám khảo',2,'ai',1,'ev'],['Đọc 50 trace, ghi lỗi, gom thành nhóm và đếm',3,'ai',1],['Bộ 60 ca: luật cứng trước, LLM judge sau, đối chiếu judge với nhãn của bạn',5,'ai',1,'ae'],['Chạy eval trong CI, chặn merge khi điểm tụt',2,'ops',1],['Làm eval cho phần giải thích câu của SongHanzi',4,'ai',0]],'Bộ eval trong repo và bảng nhóm lỗi.','Một thay đổi prompt làm điểm tụt bị CI chặn lại.'],
+['Agent biết khi nào phải dừng','Tự viết vòng lặp agent để hiểu trước khi dùng framework.',[['Viết agent loop không dùng framework, giới hạn số bước và chi phí',4,'ai',1,'ag'],['Ba tool: tra cứu công ty, đối chiếu danh sách giả, dựng cây sở hữu',4,'ai',1],['Ngưỡng chuyển cho người duyệt và audit log',3,'ai',1],['Chấm đường đi: gọi đúng tool, đúng tham số, bao nhiêu bước',2,'ai',1,'ae'],['Làm các bài đầu của Agents Course',3,'ai',0,'hf']],'Agent xử lý trọn một hồ sơ KYB giả.','Hồ sơ thiếu giấy tờ thì agent chuyển người duyệt, không đoán.'],
+['MCP và hệ thống của khách','Nối AI vào công cụ mà doanh nghiệp đang dùng.',[['Viết MCP server cho KYB với ba tool và một resource',4,'ai',1,'mcp'],['Phân quyền theo vai trò, hiểu luồng SSO bằng OIDC',3,'code',1],['Nối với Slack, Google Drive hoặc một CRM bản dùng thử',3,'code',1],['Gửi đề nghị pilot một trang cho hai khách, hẹn lịch gặp',2,'cust',1]],'MCP server có hướng dẫn cài và hai lịch hẹn khách.','Người không có quyền thì không đọc được hồ sơ, kể cả khi hỏi qua agent.'],
+['Bảo mật, quan sát, chi phí','Trả lời được câu hỏi của đội bảo mật phía khách.',[['Dùng OWASP làm checklist, thử 15 đòn prompt injection, sửa và ghi lại',3,'ai',1,'ow'],['Trace, độ trễ, lỗi và chi phí mỗi hồ sơ trên một dashboard',3,'ops',1,'lf'],['Che dữ liệu cá nhân, đặt thời hạn lưu, xoá theo yêu cầu',2,'code',1],['Màn hình người duyệt bằng React: tài liệu bên trái, kết luận và nguồn bên phải',4,'code',1],['Tự chấm Cổng 2',1,'itv',1],['Giảm chi phí bằng cache và chọn model, ghi số trước và sau',2,'ai',0]],'KYB Copilot bản hoàn chỉnh, có link demo.','Bạn nói ngay được một hồ sơ tốn bao nhiêu tiền và bao nhiêu giây.'],
+['Hiểu việc của khách trước khi code','Chốt phạm vi pilot và đo hiện trạng.',[['Buổi tìm hiểu 60 phút với khách đã chọn',2,'cust',1],['Ngồi xem họ làm, đo số phút và tỉ lệ sai hiện tại',3,'cust',1],['Viết phạm vi một trang: làm gì, không làm gì, số đo thành công, quyền dữ liệu',2,'cust',1],['Bản thử mỏng nhất chạy từ đầu tới cuối',4,'ai',1],['Case study KYB: hai trang, README và video 3 phút bằng tiếng Anh',3,'itv',1]],'Phạm vi được khách đồng ý bằng văn bản và case study đầu tiên.','Khách tự nói lại được số đo thành công.'],
+['Xây cùng khách mỗi tuần','Dữ liệu thật, phản hồi thật.',[['Nối dữ liệu khách cho phép dùng, ẩn thông tin cá nhân',4,'code',1],['40 ca chuẩn do chính khách chấm đúng sai',3,'cust',1],['Demo cho khách, ghi nguyên văn phản hồi',1.5,'cust',1],['Sửa ba nhóm lỗi lớn nhất',4,'ai',1],['Viết cập nhật nửa trang cho người quyết định phía khách',1,'cust',0]],'Bản pilot đạt mức khách chấp nhận trên 40 ca.','Khách chấm, không phải bạn chấm.'],
+['Giao cho người dùng thật','Pilot ra khỏi máy của bạn, hồ sơ ra khỏi ngăn kéo.',[['Triển khai cho khách, có log, sao lưu và runbook',5,'ops',1],['Hướng dẫn 2–3 người dùng, tài liệu một trang',2,'cust',1],['CV một trang tiếng Anh và LinkedIn, viết theo kết quả',3,'itv',1],['Nộp 3 đơn thử để đo phản hồi',1.5,'itv',1],['Phác một thiết kế hệ thống doanh nghiệp',2,'itv',0]],'Khách dùng hằng ngày và 3 đơn đã nộp.','Khách hoàn thành việc khi bạn không có mặt.'],
+['Đo, sửa và bắt đầu luyện nói','Dùng số liệu sử dụng để quyết định sửa gì.',[['Xem log dùng thật, sửa điều cản trở nhiều nhất',5,'cust',1],['Hai đề decomposition, mỗi đề 45 phút, ghi âm rồi nghe lại',2.5,'itv',1,'pl'],['Ba bài code thực dụng có bấm giờ',3,'itv',1],['Viết ba câu chuyện STAR: xung đột, thất bại, nói không',1.5,'itv',1]],'Biểu đồ sử dụng hai tuần và bản ghi âm luyện tập.','Trong 5 phút đầu của đề, bạn hỏi ít nhất 5 câu trước khi đề xuất.'],
+['Khép pilot bằng con số','Tuần nhẹ vì gần cuối kỳ OMSCS.',[['So kết quả với hiện trạng ban đầu, viết báo cáo một trang',3,'cust',1],['Bàn giao, xin lời nhận xét và quyền kể lại câu chuyện',2,'cust',1],['Case study pilot: vấn đề, cách cắt phạm vi, kết quả, điều làm sai',3,'itv',1]],'Case study thứ hai có số trước và sau.','Có một câu nhận xét thật từ khách, hoặc bài học rõ ràng nếu pilot không thành.'],
+['Tuần đệm','Dành cho cuối kỳ và nghỉ lễ 30/4.',[['Làm nốt việc bắt buộc còn thiếu',2,'code',1],['Tự chấm Cổng 3',1,'itv',1]],'Danh sách 20 công ty kèm người có thể giới thiệu.','Không còn việc bắt buộc nào của giai đoạn 3.'],
+['Vào nhịp ứng tuyển','Từ đây mỗi tuần đều có đơn mới.',[['Nộp 8 đơn, mỗi đơn sửa 3 dòng đầu CV theo JD',3,'itv',1],['Xin 3 lời giới thiệu',1,'itv',1],['Bốn đề decomposition',4,'itv',1,'iv'],['Thiết kế RAG cho ngân hàng: on-prem, phân quyền, kiểm toán',3,'itv',1],['Hai bài code có bấm giờ',2,'itv',0]],'11 đơn đã nộp tính từ đầu.','Bạn chốt được phạm vi và số đo trong 15 phút đầu của mỗi đề.'],
+['Đóng vai với khách khó','Luyện nói rõ, nói thật và giữ được quan hệ.',[['Ba buổi đóng vai 30 phút bằng tiếng Anh, có người phản hồi',3,'cust',1],['Nộp 6 đơn',2.5,'itv',1],['Hai đề decomposition',2.5,'itv',1],['Thiết kế hệ thống agent có người duyệt',2,'itv',1],['Ba bài code thực dụng',3,'itv',1]],'17 đơn và ba bản ghi đóng vai.','Người nghe nhắc lại đúng điều bạn từ chối và lý do.'],
+['Take-home đúng giờ','Làm một bài như thật, từ đề tới trình bày.',[['Take-home 5 giờ liền: trợ lý hỏi đáp trên API, có guardrail và eval',5,'ai',1],['Trình bày 30 phút, trả lời câu hỏi xoáy',1.5,'itv',1],['Nộp 6 đơn, nhắc lại đơn cũ',3,'itv',1],['Hai bài code có bấm giờ',2,'itv',1]],'Repo take-home kèm README nêu rõ đánh đổi.','Bạn nói được sẽ làm gì nếu có thêm một tuần, theo thứ tự ưu tiên.'],
+['Bảo vệ dự án của mình','Không câu hỏi nào về hai case study làm bạn bất ngờ.',[['Trả lời 20 câu xoáy vào KYB và pilot',3,'itv',1],['Sửa lỗi trong một codebase lạ khoảng 250 dòng',2,'code',1],['Học một tài liệu lạ trong 60 phút rồi dùng nó giải bài',2,'code',1],['Nộp 5 đơn',2.5,'itv',1],['Hai đề decomposition',2.5,'itv',1]],'28 đơn và bộ câu trả lời ngắn cho hai dự án.','Mỗi quyết định kỹ thuật bạn nêu được phương án đã loại.'],
+['Phỏng vấn thử trọn vòng','Tìm chỗ yếu nhất rồi chỉ sửa chỗ đó.',[['Phỏng vấn thử 5 vòng trong hai ngày với người thật',5,'itv',1],['Dồn sức sửa vòng thấp điểm nhất',4,'itv',1],['Nộp 4 đơn, nhắc lại đơn cũ',2,'itv',1],['Viết một bài về eval hoặc pilot, đăng LinkedIn',2,'itv',0]],'32 đơn và bảng điểm từng vòng.','Bạn biết chính xác vòng nào đang làm mình trượt.'],
+['Sửa theo phản hồi thị trường','Dữ liệu đơn ứng tuyển cho biết phải sửa gì.',[['Tính tỉ lệ phản hồi. Ít hồi âm thì sửa CV, trượt vòng code thì luyện code',2,'itv',1],['Nộp thêm 5 đơn theo hướng có phản hồi',2.5,'itv',1],['Luyện đúng loại vòng sắp phỏng vấn',5,'itv',1],['Cập nhật demo KYB theo câu hỏi hay bị hỏi',2,'ai',0]],'Kế hoạch sửa dựa trên số, không dựa trên cảm giác.','Mỗi thay đổi gắn với một chỗ rơi trong phễu ứng tuyển.'],
+['Vòng cuối và thương lượng','Chọn việc FDE thật, không chọn chức danh.',[['Phỏng vấn thử lần hai, so điểm với lần đầu',4,'itv',1],['Chuẩn bị câu hỏi ngược: phần trăm code, code có lên production, chỉ tiêu sales, tỉ lệ đi lại',1.5,'itv',1],['Tra mức lương, đặt mức tối thiểu và mức mong muốn',1.5,'itv',1],['Luyện theo lịch phỏng vấn thật',3,'itv',1]],'Bảng so sánh offer và bộ câu hỏi ngược.','Bạn biết trước điều kiện nào sẽ khiến mình từ chối.'],
+['Tổng kết và quyết định','Nhận việc, chuyển nội bộ, hoặc chạy tiếp 12 tuần có chủ đích.',[['Tự chấm Cổng 4',1,'itv',1],['Viết tổng kết: kỹ năng, bằng chứng, phễu ứng tuyển',2,'itv',1],['Chốt một hướng cho quý tới',2,'itv',1],['Cảm ơn khách pilot và những người đã giúp',1,'cust',1]],'Một quyết định và kế hoạch quý kế tiếp.','Quyết định dựa trên phản hồi của thị trường.']];
+const P=[['Backend, dữ liệu, cloud',1,7],['LLM chạy thật',8,12],['Khách hàng thật',13,18],['Phỏng vấn và ứng tuyển',19,26]];
+const G=[['Cổng 1, cuối tuần 6',['API có URL thật và quay lui được','Viết CLI hoặc rate limiter trong 60 phút không nhờ AI','Đã hỏi chuyện 3 người về việc của họ'],'Chưa đạt: dùng trọn tuần đệm để trả nợ, bỏ Terraform và mọi việc làm thêm.'],['Cổng 2, cuối tuần 12',['KYB Copilot demo trọn luồng','Eval 60 ca chạy trong CI','Có ít nhất một khách đồng ý pilot'],'Chưa có khách: chọn một đội nội bộ hoặc tổ chức quen biết, giảm phạm vi còn hai tuần. Đừng xây thêm tính năng để thay khách.'],['Cổng 3, cuối tuần 18',['Người dùng thật đã dùng ít nhất hai tuần','Có số trước và sau','Hai case study và CV tiếng Anh đã xong'],'Chưa đạt: hoãn nộp hàng loạt một tuần để viết xong case study.'],['Cổng 4, cuối tuần 26',['Ít nhất 30 đơn đã nộp','Đã vào ít nhất 3 quy trình phỏng vấn','Có offer, hoặc biết rõ vòng nào làm mình trượt'],'Chưa có offer: giữ việc hiện tại, xin làm AI tool nội bộ, nhắm thêm AI Product Engineer rồi nộp lại sau 12 tuần.']];
+const D=[['Decomposition',['Bệnh viện muốn giảm thời gian chờ khám. Bạn làm gì trong 4 tuần?','Ngân hàng mất 9 ngày để mở tài khoản doanh nghiệp. Tìm chỗ tắc và đề xuất.','Chuỗi bán lẻ luôn hết hàng cuối tuần dù kho còn. Bắt đầu từ đâu?','Hãng logistics muốn “dùng AI” cho tổng đài. Họ chưa biết muốn gì.','Đội gian lận có 5.000 cảnh báo mỗi ngày, 95% là báo nhầm.','Nhà máy muốn dự đoán máy hỏng nhưng dữ liệu nằm trên giấy.']],['Đóng vai khách',['Agent vừa trả lời sai cho khách VIP. Giám đốc đang giận.','Khách đòi thêm ba tính năng ngoài phạm vi, vẫn giữ hạn cũ.','Đội bảo mật không cho dữ liệu rời máy chủ nội bộ.','Người dùng không chịu dùng vì sợ mất việc.']],['System design',['RAG cho 2 triệu tài liệu nội bộ, phân quyền theo phòng ban.','Agent xử lý hồ sơ có người duyệt, phải kiểm toán được sau 5 năm.','Đồng bộ dữ liệu từ ERP cũ chỉ xuất được file mỗi đêm.']],['Code thực dụng',['Đọc log 1 GB, tìm 10 IP gọi nhiều nhất theo giờ.','Rate limiter theo người dùng, cửa sổ trượt.','Gọi API phân trang có retry, backoff và chạy tiếp khi đứt.','Gộp hai danh sách khách hàng có tên viết khác nhau.']]];
+const EV=[['2027-01-11','OMSCS Spring khai giảng 11/1'],['2027-02-06','Tết Nguyên đán 6/2'],['2027-04-30','Nghỉ lễ 30/4 và 1/5']];
+
+// ---- lưu trữ: mỗi tuần một bản ghi phẳng, mỗi đơn một bản ghi
+const KEY='fde26-v1';let store={progress:{},jobs:{}},ops=[],db=null,ready={},busy={},again={};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.store){store=o.store;ops=o.ops||[]}}catch{}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({store,ops}))}catch{}};
+const get=(c,d)=>store[c][d]||{};
+const say=t=>{$('save').textContent=t};
+async function push(c,d){const k=c+'/'+d;if(busy[k]){again[k]=1;return}busy[k]=1;say('Đang lưu…');
+  try{const v=store[c][d];if(v)await db.doc(k).set({...v});else await db.doc(k).delete();ops=ops.filter(o=>o[0]!==c||o[1]!==d||again[k]);keep();if(!ops.length)say('Đã lưu, mở được trên máy khác.')}
+  catch(e){say('Chưa lưu lên được. Bản trên trình duyệt này vẫn còn.')}
+  busy[k]=0;if(again[k]){again[k]=0;push(c,d)}}
+function apply([c,d,k,v]){if(k===null){delete store[c][d];return}store[c][d]={...get(c,d),[k]:v}}
+const tm={};
+function put(c,d,k,v,wait){const o=[c,d,k,v];ops=ops.filter(x=>!(x[0]===c&&x[1]===d&&x[2]===k));ops.push(o);apply(o);keep();
+  if(db&&ready[c]){clearTimeout(tm[c+d]);tm[c+d]=setTimeout(()=>push(c,d),wait||0)}else if(!db)say('Đã lưu trên trình duyệt này.')}
+function listen(c){db.collection(c).onSnapshot(s=>{const cached=s.metadata&&s.metadata.fromCache;if(cached&&!ready[c])return;
+    const m={};s.docs.forEach(x=>m[x.id]={...x.data()});store[c]=m;ops.filter(o=>o[0]===c).forEach(apply);keep();
+    if(!ready[c]){ready[c]=1;[...new Set(ops.filter(o=>o[0]===c).map(o=>o[1]))].forEach(d=>push(c,d));if(!ops.length)say('Đã lưu, mở được trên máy khác.')}
+    all()},()=>say('Chưa đọc được tiến độ đã lưu. Bạn vẫn dùng được trên trình duyệt này.'))}
+
+// ---- ngày tháng
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),dm=d=>d.getDate()+'/'+(d.getMonth()+1);
+const s0=()=>pd(get('progress','settings').start||'2026-12-28');
+const span=n=>{const a=plus(s0(),(n-1)*7);return[a,plus(a,6)]};
+const cur=()=>{const t=pd(iso(new Date()));for(let n=26;n>0;n--)if(t>=span(n)[0])return n;return 1};
+const done=(n,i)=>!!get('progress','w'+n)['t'+i];
+const core=n=>{let a=0,b=0;W[n-1][2].forEach((t,i)=>{if(t[3]){b++;if(done(n,i))a++}});return[a,b]};
+const hrs=n=>W[n-1][2].reduce((s,t)=>s+t[1],0),num=x=>String(x).replace('.',',');
+let sel=cur();
+
+function bars(){$('bars').innerHTML=W.map((w,x)=>{const n=x+1,[a,b]=core(n);return`<button data-n="${n}" aria-pressed="${n===sel}" aria-label="Tuần ${n}, ${num(hrs(n))} giờ, xong ${a} trên ${b} việc"><span>${n}</span><i style="height:${hrs(n)/16*80}%"><u style="height:${a/b*100}%"></u></i></button>`}).join('');
+  let a=0,b=0;W.forEach((_,x)=>{const c=core(x+1);a+=c[0];b+=c[1]});$('pct').textContent=Math.round(a/b*100)+'%';$('pctx').textContent=`việc bắt buộc đã xong (${a}/${b})`}
+function week(){const n=sel,w=W[n-1],[a,z]=span(n),r=get('progress','w'+n);
+  $('pick').innerHTML=W.map((x,i)=>`<option value="${i+1}"${i+1===n?' selected':''}>Tuần ${i+1}: ${esc(x[0])}</option>`).join('');
+  $('wt').textContent=`Tuần ${n}: ${w[0]}`;$('wg').textContent=`${dm(a)} đến ${dm(z)}. ${w[1]}`;$('wo').textContent=w[3];$('wp').textContent=w[4];
+  $('wev').innerHTML=EV.filter(e=>pd(e[0])>=a&&pd(e[0])<=z).map(e=>`<span class="ev">${e[1]}</span>`).join('');
+  $('tasks').innerHTML=w[2].map((t,i)=>`<div class="task"><input type="checkbox" id="t${n}-${i}" data-i="${i}"${done(n,i)?' checked':''}><label for="t${n}-${i}"><span class="t">${esc(t[0])}</span><small>${K[t[2]]}${t[3]?'':', nếu còn giờ'}${t[4]?` · <a href="${L[t[4]][1]}">${esc(L[t[4]][0])}</a>`:''}</small></label><span class="h">${num(t[1])} giờ</span></div>`).join('');
+  if(document.activeElement!==$('hrs'))$('hrs').value=r.hours??'';if(document.activeElement!==$('note'))$('note').value=r.note??'';
+  $('prev').disabled=n===1;$('next').disabled=n===26}
+function plan(){const op=[...document.querySelectorAll('#phases details')].map(d=>d.open);
+  $('phases').innerHTML=P.map((p,k)=>`<details${(op.length?op[k]:sel>=p[1]&&sel<=p[2])?' open':''}><summary>${p[0]}, tuần ${p[1]}–${p[2]}</summary>${W.slice(p[1]-1,p[2]).map((w,j)=>{const n=p[1]+j,[a,b]=core(n),s=span(n);return`<button class="row" data-n="${n}"><b>${n}</b><span class="m">${dm(s[0])}–${dm(s[1])}</span><span>${esc(w[0])}</span><span class="d">${a}/${b}</span></button>`}).join('')}</details>`).join('');
+  $('start').value=iso(s0())}
+function gates(){const r=get('progress','gates');$('gates').innerHTML=G.map((g,k)=>`<div><h3>${g[0]}</h3>${g[1].map((t,i)=>`<div class="task"><input type="checkbox" id="g${k}-${i}" data-g="${k}_${i}"${r['g'+k+'_'+i]?' checked':''}><label for="g${k}-${i}" class="t">${esc(t)}</label></div>`).join('')}<p class="m">${esc(g[2])}</p></div>`).join('')}
+function drills(){const r=get('progress','practice');$('drills').innerHTML=D.map((d,k)=>`<h3 style="margin:26px 0 10px">${d[0]}</h3>`+d[1].map((q,i)=>`<div class="dr"><span>${esc(q)}</span><div class="ct" data-q="q${k}_${i}"><button aria-label="Bớt một lần luyện">−</button><b>${+r['q'+k+'_'+i]||0}</b><button aria-label="Thêm một lần luyện">+</button></div></div>`).join('')).join('')}
+// ---- bài học
+const GAP=[1,3,7,21,60],cst=id=>{const r=get('progress','concepts');return{l:r['c_'+id],d:r['d_'+id]}},today0=()=>iso(new Date()),due=id=>{const s=cst(id);return!!s.d&&s.d<=today0()};
+const when=s=>{const d=pd(s);return dm(d)};
+const stt=id=>{const s=cst(id);return s.d?(due(id)?'Cần ôn hôm nay':'Ôn lại '+when(s.d)):'Chưa học'};
+const flow=d=>`<ol class="fl">${d.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
+const card=(c,open)=>`<details class="cc" id="c-${c.id}"${open?' open':''}><summary><span>${esc(c.n)}</span><span class="m" data-st="${c.id}">${stt(c.id)}</span></summary><div class="in"><div><p class="eli">${esc(c.e)}</p><h4>Nói chính xác</h4><p>${esc(c.r)}</p><h4>Hay nhầm</h4><p>${esc(c.m)}</p><h4>Nói khi phỏng vấn</h4><p lang="en">${esc(c.s)}</p></div><div>${c.v?`<h4>Bấm thử</h4><div class="dm" data-v="${c.v}"></div>`:''}${c.d?`<h4>Từng bước</h4>${flow(c.d)}`:''}${c.x?`<h4>Ví dụ</h4><p>${esc(c.x)}</p>`:''}${c.c?`<h4>Trong code</h4><pre>${esc(c.c)}</pre>`:''}</div><div class="qa" style="grid-column:1/-1;margin:0"><b>${esc(c.q)}</b><details><summary>Nghĩ xong rồi, xem đáp án</summary><p>${esc(c.a)}</p></details></div><div class="rate" data-c="${c.id}"><button class="btn f" data-k="1">Tôi giải thích lại được</button><button class="btn" data-k="0">Chưa vững</button></div></div></details>`;
+const exd=id=>!!get('progress','ex')[id];
+let shown=0;
+function lesson(){shown=sel;const c=C.filter(x=>x.w===sel),x=X.filter(x=>x.w===sel),rev=!c.length;
+  let l=c;if(rev){const p=P.find(p=>sel>=p[1]&&sel<=p[2]);l=C.filter(k=>k.w<sel&&due(k.id));if(!l.length)l=C.filter(k=>k.w>=(sel===26?1:p[1])&&k.w<sel&&!cst(k.id).l)}
+  $('hieu').firstElementChild.textContent=rev?'Tuần này ôn lại, không có khái niệm mới':'Hiểu trước khi làm';
+  $('cards').innerHTML=l.length?l.map((k,i)=>card(k,!rev&&!i)).join(''):'<p>Bạn không có thẻ nào cần ôn lúc này.</p>';
+  $('wl').innerHTML=(rev?`<a href="#hieu">${l.length} thẻ để ôn</a>`:`<a href="#hieu">${c.length} khái niệm</a>`)+` và <a href="#bai-tap">${x.length} bài tập</a> cho tuần này`;
+  $('exs').innerHTML=x.map(e=>{const i=e.t.indexOf('def avg_by_user');const t=i<0?`<p>${esc(e.t)}</p>`:(()=>{const j=e.t.indexOf('\n\n');return`<pre>${esc(e.t.slice(0,j))}</pre><p style="margin-top:10px">${esc(e.t.slice(j+2))}</p>`})();
+    return`<div class="ex"><h4>${esc(e.n)}</h4><span class="m">khoảng ${e.p} phút</span>${t}<details><summary>Gợi ý</summary><p>${esc(e.h)}</p></details><details><summary>Lời giải</summary><p>${esc(e.k)}</p>${e.c?`<pre>${esc(e.c)}</pre>`:''}</details><label class="ok"><input type="checkbox" id="e-${e.id}" data-e="${e.id}"${exd(e.id)?' checked':''}>Đã tự làm được</label></div>`}).join('');
+  document.querySelectorAll('#cards .dm').forEach(d=>demo[d.dataset.v](d))}
+function states(){document.querySelectorAll('[data-st]').forEach(s=>s.textContent=stt(s.dataset.st));document.querySelectorAll('[data-e]').forEach(b=>b.checked=exd(b.dataset.e))}
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+function lib(){const q=fold($('lq').value.trim()),only=$('lf').getAttribute('aria-pressed')==='true',n=C.filter(c=>due(c.id)).length,k=C.filter(c=>cst(c.id).l>0).length;$('lt').textContent=C.length;
+  $('ld').textContent=`${k} thẻ bạn đã giải thích lại được. ${n?n+' thẻ cần ôn hôm nay.':'Hôm nay chưa có thẻ nào tới hạn ôn.'} Mỗi lần nhớ được, thẻ quay lại sau 1, 3, 7, 21 rồi 60 ngày.`;
+  const l=C.filter(c=>(!only||due(c.id))&&(!q||fold(c.n+' '+c.e+' '+c.r).includes(q)));
+  $('lib').innerHTML=l.length?l.map(c=>`<button data-c="${c.id}"><b>${esc(c.n)}</b><span class="m">Tuần ${c.w} · ${stt(c.id)}</span></button>`).join(''):`<p>${only?'Không có thẻ nào cần ôn.':'Không tìm thấy. Thử từ ngắn hơn.'}</p>`}
+function next(){for(let n=cur();n<27;n++){const i=W[n-1][2].findIndex((t,i)=>t[3]&&!done(n,i));if(i>=0){$('nx').textContent=`Việc tiếp theo, tuần ${n}: ${W[n-1][2][i][0]}`;$('nxb').dataset.n=n;$('nxb').dataset.i=i;$('nxb').hidden=false;return}}$('nx').textContent='Không còn việc bắt buộc nào phía trước.';$('nxb').hidden=true}
+
+// ---- mô phỏng
+const demo={
+index(d){d.innerHTML='<label for="dv1">Trang cần tìm trong sách 1.000 trang</label><input type="range" id="dv1" min="1" max="1000" value="730"><div></div>';const o=d.lastElementChild,i=d.querySelector('input'),f=()=>{const p=+i.value;let a=1,b=1000,s=0;while(a<=b){s++;const m=a+b>>1;if(m===p)break;m<p?a=m+1:b=m-1}o.innerHTML=`<p>Lật từng trang: <b>${p} lần xem</b></p><div class="bar" style="width:${p/10}%"></div><p>Dữ liệu đã sắp xếp, chia đôi dần: <b>${s} lần xem</b></p><div class="bar" style="width:${s/10}%"></div>`};i.oninput=f;f()},
+idem(d){let n=1;const f=()=>{d.innerHTML=`<p>Sự kiện “cộng 100 điểm” mã EV-7 đã được gửi <b>${n} lần</b> vì mạng chập chờn.</p><div class="cells"><span class="on" style="height:auto;padding:10px">Không kiểm mã<b class="big">${n*100}</b></span><span class="hit" style="height:auto;padding:10px">Có kiểm mã<b class="big">100</b></span></div><button class="btn f">Gửi lại lần nữa</button><button class="btn">Làm lại</button>`;const b=d.querySelectorAll('button');b[0].onclick=()=>{n++;f();d.querySelector('button').focus()};b[1].onclick=()=>{n=1;f()}};f()},
+rate(d){let h=[],m='Hạn mức: 3 lần trong 5 giây. Bấm thật nhanh xem sao.';d.innerHTML='<p role="status"></p><div class="cells"></div><button class="btn f">Gửi yêu cầu</button>';const[p,c]=d.children,f=()=>{const t=Date.now();h=h.filter(x=>x>t-5000);p.textContent=m;c.innerHTML=[0,1,2].map(i=>`<span class="${h[i]?'hit':''}">${h[i]?'còn '+Math.ceil((h[i]+5000-t)/1000)+' giây':'trống'}</span>`).join('')};d.querySelector('button').onclick=()=>{const t=Date.now();h=h.filter(x=>x>t-5000);if(h.length<3){h.push(t);m='200: được nhận.'}else m='429: quá nhanh, hãy chờ một chỗ trống.';f();const iv=setInterval(()=>{if(!d.isConnected||!h.length)clearInterval(iv);else f()},500)};f()},
+emb(d){const w=[['chó',40,50],['mèo',78,34],['thỏ',64,82],['mở công ty',210,44],['đăng ký doanh nghiệp',232,76],['giấy phép kinh doanh',206,108],['máy bay',52,160],['tàu hoả',96,184],['xe buýt',42,204]];let s=3;const f=()=>{const o=w.map((x,i)=>[Math.hypot(x[1]-w[s][1],x[2]-w[s][2]),i]).sort((a,b)=>a[0]-b[0]).slice(1,3).map(x=>x[1]);d.innerHTML=`<label for="dv2">Tìm thứ gần nghĩa với</label><select id="dv2" class="btn" style="width:100%;margin:6px 0">${w.map((x,i)=>`<option value="${i}"${i===s?' selected':''}>${x[0]}</option>`).join('')}</select><svg viewBox="0 0 390 225" role="img" aria-label="Gần nhất với ${w[s][0]}: ${o.map(i=>w[i][0]).join(', ')}">${o.map(i=>`<line x1="${w[s][1]}" y1="${w[s][2]}" x2="${w[i][1]}" y2="${w[i][2]}" stroke="var(--hot)" stroke-width="4"/>`).join('')}${w.map((x,i)=>`<circle cx="${x[1]}" cy="${x[2]}" r="${i===s?9:6}" fill="${i===s||o.includes(i)?'var(--hot)':'var(--ink)'}"/><text x="${x[1]+13}" y="${x[2]+5}">${x[0]}</text>`).join('')}</svg><p>Gần nhất: <b>${o.map(i=>w[i][0]).join(', ')}</b>.</p><p class="m">Vị trí vẽ tay để minh hoạ. Embedding thật có hàng trăm tới hàng nghìn chiều.</p>`;d.querySelector('select').onchange=e=>{s=+e.target.value;f();d.querySelector('select').focus()}};f()},
+recall(d){const g=[1,3,4,8];d.innerHTML='<label for="dv3">Lấy bao nhiêu kết quả đầu (k)</label><input type="range" id="dv3" min="1" max="10" value="5"><div class="cells"></div><p></p>';const i=d.querySelector('input'),f=()=>{const k=+i.value,n=g.filter(x=>x<=k).length;d.querySelector('.cells').innerHTML=Array.from({length:10},(_,x)=>`<span class="${g.includes(x+1)?'hit ':''}${x<k?'on':''}">${x+1}</span>`).join('');d.querySelector('p').innerHTML=`Có 4 đoạn đúng (ô cam). Trong ${k} ô viền đậm có ${n} đoạn đúng. Recall@${k} = ${n}/4 = <b>${n*25}%</b>. Lấy nhiều hơn thì recall tăng, nhưng mô hình phải đọc nhiều thứ thừa hơn.`};i.oninput=f;f()},
+agent(d){const s=['Câu hỏi: công ty 42 có được duyệt không?','Mô hình: xin gọi tra_cong_ty(42)','Code chạy tool: đang hoạt động, chủ sở hữu là Lan','Mô hình: xin gọi tra_danh_sach_cam("Lan")','Code chạy tool: có một người gần trùng tên','Mô hình: không đủ chắc, xin chuyển người duyệt','Dừng. Người duyệt nhận hồ sơ kèm hai nguồn đã tra'];let n=1;const f=()=>{d.innerHTML=`<ol style="margin:0;padding-left:20px">${s.slice(0,n).map((x,i)=>`<li style="padding:4px 0${i===n-1?';font-weight:600':''}">${esc(x)}</li>`).join('')}</ol><button class="btn f">${n<s.length?'Bước tiếp theo':'Xem lại từ đầu'}</button>`;d.querySelector('button').onclick=()=>{n=n<s.length?n+1:1;f();d.querySelector('button').focus()}};f()}};
+$('cards').addEventListener('click',e=>{const b=e.target.closest('.rate button');if(!b)return;const id=b.parentNode.dataset.c,s=cst(id),up=b.dataset.k==='1',l=up?Math.min(5,(s.l||0)+(s.l&&!due(id)?0:1)):0;
+  put('progress','concepts','c_'+id,l,50);if(!(up&&s.l&&!due(id)))put('progress','concepts','d_'+id,iso(plus(new Date(),up?GAP[l-1]:1)),50);states();lib()});
+$('exs').onchange=e=>{if(e.target.dataset.e)put('progress','ex',e.target.dataset.e,e.target.checked)};
+function openC(id){const c=C.find(x=>x.id===id);if(!c)return;go(c.w);const d=$('c-'+id);if(d){d.open=true;d.scrollIntoView()}}
+$('lib').onclick=e=>{const b=e.target.closest('button');if(b)openC(b.dataset.c)};
+$('lq').oninput=lib;$('lf').onclick=e=>{e.target.setAttribute('aria-pressed',e.target.getAttribute('aria-pressed')!=='true');lib()};
+$('nxb').onclick=e=>{const n=+e.target.dataset.n,i=e.target.dataset.i;go(n);const t=$('t'+n+'-'+i);t.closest('.task').scrollIntoView({block:'center'});t.focus({preventScroll:true})};
+function all(){bars();week();plan();gates();drills();next();lib();if(shown===sel)states();else lesson()}
+function go(n,scroll){sel=Math.min(26,Math.max(1,n));bars();week();if(shown!==sel)lesson();if(scroll)$('tuan').scrollIntoView()}
+
+$('rhy').innerHTML=[['T2',2],['T3',2],['T4',2],['T5',2],['T6',2],['T7',5],['CN',4]].map((d,i)=>`<div class="${i>4?'we':''}" style="height:${40+d[1]*12}%"><b>${d[1]}</b>${d[0]}</div>`).join('');
+$('mk').innerHTML=[['API và tích hợp',75],['AI agent',68],['Python',63],['Phải đi lại',45],['RAG',39],['Eval',24]].map(m=>`<div class="hb"><span>${m[0]}</span><div style="width:${m[1]}%">${m[1]}%</div></div>`).join('');
+$('res').innerHTML=Object.values(L).map(r=>`<div><a href="${r[1]}"><b>${esc(r[0])}</b></a><span>${esc(r[2])}</span></div>`).join('');
+
+$('bars').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.n);$('bars').children[sel-1].focus({preventScroll:true})}};
+$('phases').onclick=e=>{const b=e.target.closest('.row');if(b)go(+b.dataset.n,1)};
+$('prev').onclick=()=>go(sel-1);$('next').onclick=()=>go(sel+1);$('today').onclick=()=>go(cur());$('pick').onchange=e=>go(+e.target.value);
+$('tasks').onchange=e=>{put('progress','w'+sel,'t'+e.target.dataset.i,e.target.checked);bars();plan();next()};
+$('gates').onchange=e=>put('progress','gates','g'+e.target.dataset.g,e.target.checked);
+$('hrs').oninput=e=>put('progress','w'+sel,'hours',e.target.value,700);$('note').oninput=e=>put('progress','w'+sel,'note',e.target.value,700);
+$('start').onchange=e=>{if(!e.target.value)return;let d=pd(e.target.value);d=plus(d,-((d.getDay()+6)%7));put('progress','settings','start',iso(d));sel=cur();all()};
+$('drills').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.parentNode,v=Math.max(0,(+c.children[1].textContent)+(b===c.lastElementChild?1:-1));c.children[1].textContent=v;put('progress','practice',c.dataset.q,v,400)};
+$('copy').onclick=async()=>{const w=W[sel-1],r=get('progress','w'+sel),s=span(sel),t=`Tuần ${sel} (${dm(s[0])}–${dm(s[1])}): ${w[0]}\nGiờ học: ${r.hours||0}/${num(hrs(sel))}\n\n`+w[2].map((x,i)=>`${done(sel,i)?'[x]':'[ ]'} ${x[0]}`).join('\n')+`\n\nBài tập: ${X.filter(x=>x.w===sel&&exd(x.id)).length}/${X.filter(x=>x.w===sel).length}\nPhải có: ${w[3]}\nGhi chú: ${r.note||'chưa ghi'}`;
+  try{await navigator.clipboard.writeText(t);$('copy').textContent='Đã copy'}catch{$('copy').textContent='Trình duyệt không cho copy'}setTimeout(()=>$('copy').textContent='Copy báo cáo tuần',2000)};
+
+all();
+(async()=>{try{db=window.claude&&window.claude.use?await window.claude.use('db'):null}catch{db=null}
+  if(!db){say('Tiến độ lưu trên trình duyệt này.');return}
+  const slow=setTimeout(()=>{if(!ready.progress)say('Kết nối chậm. Thay đổi đang giữ trên trình duyệt này.')},10000);
+  listen('progress')})();
+}
+</script>
+<script src="backup.js"></script>
+</body>
+</html>
